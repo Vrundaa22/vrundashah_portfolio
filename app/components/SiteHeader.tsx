@@ -100,7 +100,7 @@ export default function SiteHeader({
             About
           </Link>
           <a
-            href="https://drive.google.com/file/d/16vkGJUA0phzR8ltzjVlyBwKRZO7K3AA8/view?usp=sharing"
+            href="https://drive.google.com/file/d/1uXqxgWh5ImNLRLI8cvQrEdeWpBlNnVum/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -139,7 +139,7 @@ export default function SiteHeader({
             About
           </Link>
           <a
-            href="https://drive.google.com/file/d/16vkGJUA0phzR8ltzjVlyBwKRZO7K3AA8/view?usp=sharing"
+            href="https://drive.google.com/file/d/1uXqxgWh5ImNLRLI8cvQrEdeWpBlNnVum/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
