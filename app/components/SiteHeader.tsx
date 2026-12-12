@@ -100,7 +100,7 @@ export default function SiteHeader({
             About
           </Link>
           <a
-            href="/resume/vrunda-shah-resume.pdf"
+            href="/vrunda-shah-resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -139,7 +139,7 @@ export default function SiteHeader({
             About
           </Link>
           <a
-            href="/resume/vrunda-shah-resume.pdf"
+            href="/vrunda-shah-resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >

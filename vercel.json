@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/resume/vrunda-shah-resume.pdf",
+      "destination": "/vrunda-shah-resume.pdf"
+    },
+    {
+      "source": "/resume",
+      "destination": "/vrunda-shah-resume.pdf"
+    }
+  ]
+}
