@@ -2,11 +2,26 @@
   "rewrites": [
     {
       "source": "/resume/vrunda-shah-resume.pdf",
-      "destination": "/vrunda-shah-resume.pdf"
+      "destination": "/Vrunda.Shah_Updated.pdf"
     },
     {
       "source": "/resume",
-      "destination": "/vrunda-shah-resume.pdf"
+      "destination": "/Vrunda.Shah_Updated.pdf"
+    },
+    {
+      "source": "/vrunda-shah-resume.pdf",
+      "destination": "/Vrunda.Shah_Updated.pdf"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/Vrunda.Shah_Updated.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Vrunda.Shah_Updated.pdf\""
+        }
+      ]
     }
   ]
 }
