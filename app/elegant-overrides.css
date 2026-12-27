@@ -1320,6 +1320,12 @@ html[data-theme="dark"] .work-case-title {
   border-color: rgba(42, 157, 175, 0.16);
 }
 
+.work-case-tag--scotia {
+  color: #9b2335;
+  background: rgba(196, 18, 48, 0.08);
+  border-color: rgba(196, 18, 48, 0.14);
+}
+
 html[data-theme="dark"] .work-case-tag {
   color: #aaa;
   background: rgba(255, 255, 255, 0.06);
@@ -1348,12 +1354,6 @@ html[data-theme="dark"] .work-case-tag--outlook {
   color: #9dd4e0;
   background: rgba(125, 211, 232, 0.12);
   border-color: rgba(125, 211, 232, 0.2);
-}
-
-.work-case-tag--scotia {
-  color: #9b2335;
-  background: rgba(196, 18, 48, 0.08);
-  border-color: rgba(196, 18, 48, 0.14);
 }
 
 html[data-theme="dark"] .work-case-tag--scotia {
@@ -2379,7 +2379,6 @@ html[data-theme="dark"] .case-study-page .releaf-meta-value {
 }
 
 .case-study-page .saveup-section-title,
-.case-study-page .releaf-section-title,
 .case-study-page .cd-section-title,
 .case-study-page .coming-soon-headline {
   font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
@@ -2389,10 +2388,46 @@ html[data-theme="dark"] .case-study-page .releaf-meta-value {
 }
 
 html[data-theme="dark"] .case-study-page .saveup-section-title,
-html[data-theme="dark"] .case-study-page .releaf-section-title,
 html[data-theme="dark"] .case-study-page .cd-section-title,
 html[data-theme="dark"] .case-study-page .coming-soon-headline {
   color: #f2f2f2;
+}
+
+.case-study-page--releaf .releaf-section-title {
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #3f3f3f;
+}
+
+html[data-theme="dark"] .case-study-page--releaf .releaf-section-title {
+  color: #c8c8c5;
+}
+
+.case-study-page--releaf .releaf-progress-link {
+  color: #a8a8a8;
+}
+
+.case-study-page--releaf .releaf-progress-link-active,
+.case-study-page--releaf .releaf-progress-link:hover {
+  color: #4a4a4a;
+}
+
+html[data-theme="dark"] .case-study-page--releaf .releaf-progress-link-active,
+html[data-theme="dark"] .case-study-page--releaf .releaf-progress-link:hover {
+  color: #e0e0e0;
+}
+
+.case-study-page--releaf .releaf-progress-num {
+  color: #c0c0c0;
+}
+
+.case-study-page--releaf .releaf-progress-link-active .releaf-progress-num {
+  color: #5a8f6a;
+}
+
+.case-study-page--releaf .releaf-progress-fill {
+  background: #5a8f6a;
 }
 
 .case-study-page .saveup-progress-track,
@@ -2400,9 +2435,12 @@ html[data-theme="dark"] .case-study-page .coming-soon-headline {
   background: rgba(0, 0, 0, 0.08);
 }
 
-.case-study-page .saveup-progress-fill,
-.case-study-page .releaf-progress-fill {
+.case-study-page .saveup-progress-fill {
   background: #1a1a1a;
+}
+
+.case-study-page .releaf-progress-fill {
+  background: #5a8f6a;
 }
 
 html[data-theme="dark"] .case-study-page .saveup-progress-track,
@@ -2416,16 +2454,12 @@ html[data-theme="dark"] .case-study-page .releaf-progress-fill {
 }
 
 .case-study-page .saveup-progress-link:hover,
-.case-study-page .saveup-progress-link-active,
-.case-study-page .releaf-progress-link:hover,
-.case-study-page .releaf-progress-link-active {
+.case-study-page .saveup-progress-link-active {
   color: #1a1a1a;
 }
 
 html[data-theme="dark"] .case-study-page .saveup-progress-link:hover,
-html[data-theme="dark"] .case-study-page .saveup-progress-link-active,
-html[data-theme="dark"] .case-study-page .releaf-progress-link:hover,
-html[data-theme="dark"] .case-study-page .releaf-progress-link-active {
+html[data-theme="dark"] .case-study-page .saveup-progress-link-active {
   color: #f0f0f0;
 }
 
@@ -2625,10 +2659,10 @@ html[data-theme="dark"] .case-study-page--saveup .saveup-progress-fill {
 }
 
 .case-study-page--releaf .releaf-hero-name {
-  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
   letter-spacing: -0.03em;
-  color: #3d5c48;
+  color: #2a4535;
 }
 
 .case-study-page--releaf .releaf-progress-track {
@@ -2636,12 +2670,7 @@ html[data-theme="dark"] .case-study-page--saveup .saveup-progress-fill {
 }
 
 .case-study-page--releaf .releaf-progress-fill {
-  background: #4a8f62;
-}
-
-.case-study-page--releaf .releaf-progress-link-active,
-.case-study-page--releaf .releaf-progress-link:hover {
-  color: #3d5c48;
+  background: #5a8f6a;
 }
 
 html[data-theme="dark"] .case-study-page--releaf .releaf-hero-name {
