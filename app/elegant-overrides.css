@@ -223,7 +223,7 @@ body:has(.home--elegant) {
 }
 
 body:has(.home--centered:not(.home-dark)) {
-  background-color: #ffffff;
+  background-color: #f4f4f4;
 }
 
 html[data-theme="dark"] body:has(.home--centered) {
@@ -452,6 +452,11 @@ html[data-theme="dark"] .theme-toggle--elegant:hover {
   animation-delay: 0.18s;
   opacity: 0;
   transform: translateY(8px);
+}
+
+/* Links to /#home land at the very top, with the header in view */
+.home--centered #home {
+  scroll-margin-top: 20rem;
 }
 
 .home--centered .hero--stacked {
