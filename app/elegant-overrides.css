@@ -222,6 +222,14 @@ body:has(.home--elegant) {
   background-image: none;
 }
 
+body:has(.home--centered:not(.home-dark)) {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] body:has(.home--centered) {
+  background-color: #111114;
+}
+
 html[data-theme="dark"] body:has(.home--elegant) {
   color: #ececec;
   background-color: #111114;
@@ -319,13 +327,28 @@ html[data-theme="dark"] .scroll-gradient-line {
 
 .home-brand--elegant {
   font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(0.95rem, 1.8vw, 1.1rem);
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #555;
+  color: #9a9a9a;
   text-decoration: none;
-  text-transform: lowercase;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  transition: color 0.2s ease;
+}
+
+.brand-mark {
+  display: block;
+  height: 1.3rem;
+  width: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .home-brand--elegant:hover {
@@ -333,11 +356,11 @@ html[data-theme="dark"] .scroll-gradient-line {
 }
 
 html[data-theme="dark"] .home-brand--elegant {
-  color: #aaa;
+  color: #777;
 }
 
 html[data-theme="dark"] .home-brand--elegant:hover {
-  color: #f2f2f2;
+  color: #f0f0f0;
 }
 
 .home-nav-elegant {
@@ -429,6 +452,207 @@ html[data-theme="dark"] .theme-toggle--elegant:hover {
   animation-delay: 0.18s;
   opacity: 0;
   transform: translateY(8px);
+}
+
+.home--centered .hero--stacked {
+  display: block;
+  max-width: min(720px, 100%);
+  margin-inline: auto;
+  padding-top: clamp(0.5rem, 2vh, 1.25rem);
+  padding-bottom: clamp(3.5rem, 8vh, 5.5rem);
+  min-height: 0;
+  text-align: center;
+}
+
+.home--centered .hero-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.home--centered .hero-copy--stacked {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home--centered .hero-eyebrow,
+.home--centered .hero-whisper {
+  text-align: center;
+}
+
+.home--centered .hero-eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.9vw, 1.22rem);
+  color: #1a1a1a;
+}
+
+.home--centered .hero-headline--mockup {
+  margin-inline: auto;
+  max-width: min(20em, 100%);
+  text-align: center;
+}
+
+.home--centered .hero-headline-line {
+  margin-inline: auto;
+}
+
+@media (min-width: 901px) {
+  .home--centered .hero-headline-line {
+    white-space: normal;
+  }
+}
+
+.home--centered .hero-stack-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 28rem;
+  margin-top: clamp(1.35rem, 3.5vh, 2rem);
+}
+
+.home--centered .hero-stack-meta .hero-status,
+.home--centered .hero-stack-meta .hero-role {
+  margin: 0;
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-size: clamp(0.92rem, 1.55vw, 1.02rem);
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+  color: #5c5c5c;
+  text-align: center;
+}
+
+.home--centered .hero-status--stacked {
+  justify-content: center;
+}
+
+.home--centered .hero-status-open {
+  color: inherit;
+  gap: 0.42rem;
+}
+
+.home--centered .hero-stack-meta .status-dot {
+  width: 6px;
+  height: 6px;
+  background: #6aae73;
+  animation: none;
+  box-shadow: none;
+}
+
+.home--centered .hero-stack-meta .hero-brand--scotia {
+  color: #ec111a;
+  font-weight: 500;
+}
+
+html[data-theme="dark"] .home--centered .hero-stack-meta .hero-status,
+html[data-theme="dark"] .home--centered .hero-stack-meta .hero-role {
+  color: #a8a8a8;
+}
+
+html[data-theme="dark"] .home--centered .hero-stack-meta .hero-brand--scotia {
+  color: #f0353f;
+}
+
+/* Smaller polaroids in a row under the headline */
+.home--centered .hero-clicks--row {
+  min-height: 0;
+  margin: clamp(1.25rem, 3.5vh, 2rem) 0 0;
+  padding: 0;
+  justify-self: center;
+  margin-left: 0;
+  width: 100%;
+}
+
+.home--centered .hero-clicks-stack--row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.45rem, 2vw, 0.85rem);
+  width: auto;
+  min-height: 0;
+  max-width: 100%;
+  padding: 0 0.25rem;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid {
+  flex: 0 0 auto;
+  width: clamp(5.5rem, 18vw, 7.25rem);
+  padding: 0.35rem 0.35rem 0.45rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--lakeside,
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--vrunda,
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--sunset {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: flex-end;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--lakeside {
+  transform: rotate(-5deg) translateY(6px) scale(0.96);
+  z-index: 1;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--vrunda {
+  transform: rotate(2deg) translateY(-10px) scale(1.02);
+  z-index: 3;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--sunset {
+  transform: rotate(4.5deg) translateY(4px) scale(0.97);
+  z-index: 2;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--lakeside {
+  transform: rotate(-5deg) translateY(6px) scale(0.96);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--vrunda {
+  transform: rotate(2deg) translateY(-10px) scale(1.02);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--sunset {
+  transform: rotate(4.5deg) translateY(4px) scale(0.97);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--lakeside:hover {
+  transform: rotate(-5deg) translateY(2px) scale(0.98);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--vrunda:hover {
+  transform: rotate(2deg) translateY(-14px) scale(1.04);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--in.hero-clicks-polaroid--sunset:hover {
+  transform: rotate(4.5deg) translateY(0) scale(1);
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--lakeside .hero-clicks-photo,
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--vrunda .hero-clicks-photo,
+.home--centered .hero-clicks-stack--row .hero-clicks-polaroid--sunset .hero-clicks-photo {
+  aspect-ratio: 3 / 3.85;
+  min-height: 0;
+  height: auto;
+}
+
+.home--centered .hero-clicks--row .hero-clicks-label {
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.home--centered .hero-clicks-stack--row .hero-clicks-sparkle {
+  transform: scale(0.65);
+  transform-origin: center;
 }
 
 .hero-copy {

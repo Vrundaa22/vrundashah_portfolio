@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { useTheme } from "../hooks/useTheme";
+import BrandMark from "./BrandMark";
 
 type SiteHeaderProps = {
   active?: "work" | "about";
@@ -89,7 +90,7 @@ export default function SiteHeader({
           onClick={handleBrandClick}
           className="home-brand home-brand--elegant"
         >
-          vrunda shah
+          <BrandMark />
         </Link>
 
         <nav className="home-nav-elegant" aria-label="Main">

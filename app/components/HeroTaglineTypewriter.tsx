@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const LINES = [
   "I see a problem.",
   "Get a little too excited.",
-  "And start designing :)",
+  "And start designing.",
 ] as const;
 
 const START_DELAY_MS = 650;
@@ -14,8 +14,6 @@ const LINE_PAUSE_MS = 580;
 function delayForChar(char: string, indexInLine: number): number {
   if (char === " ") return 64;
   if (char === ".") return 420;
-  if (char === ":") return 280;
-  if (char === ")") return 240;
   const wobble = (indexInLine % 4) * 7;
   return 56 + wobble;
 }

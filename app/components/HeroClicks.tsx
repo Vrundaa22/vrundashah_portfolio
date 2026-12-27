@@ -43,7 +43,11 @@ function SparkleBurst() {
   );
 }
 
-export default function HeroClicks() {
+type HeroClicksProps = {
+  layout?: "grid" | "row";
+};
+
+export default function HeroClicks({ layout = "grid" }: HeroClicksProps) {
   const [visibleCount, setVisibleCount] = useState(0);
 
   useEffect(() => {
@@ -55,8 +59,13 @@ export default function HeroClicks() {
   }, []);
 
   return (
-    <div className="hero-clicks" aria-label="it's mee">
-      <div className="hero-clicks-stack">
+    <div
+      className={`hero-clicks${layout === "row" ? " hero-clicks--row" : ""}`}
+      aria-label="Photos of Vrunda"
+    >
+      <div
+        className={`hero-clicks-stack${layout === "row" ? " hero-clicks-stack--row" : ""}`}
+      >
         {PHOTOS.map((photo, index) => {
           const isVisible = visibleCount > index;
 
@@ -71,7 +80,11 @@ export default function HeroClicks() {
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 520px) 140px, 240px"
+                  sizes={
+                    layout === "row"
+                      ? "(max-width: 520px) 96px, 112px"
+                      : "(max-width: 520px) 140px, 240px"
+                  }
                   className="hero-clicks-img"
                   style={{ objectPosition: photo.objectPosition }}
                   draggable={false}
@@ -82,11 +95,6 @@ export default function HeroClicks() {
           );
         })}
       </div>
-      <p
-        className={`hero-clicks-label${visibleCount >= PHOTOS.length ? " hero-clicks-label--in" : ""}`}
-      >
-        it&apos;s mee
-      </p>
     </div>
   );
 }

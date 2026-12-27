@@ -5,10 +5,7 @@ import SiteFooter from "./SiteFooter";
 import HeroClicks from "./HeroClicks";
 import HeroScotiaRole from "./HeroScotiaRole";
 import HeroTaglineTypewriter from "./HeroTaglineTypewriter";
-import PortfolioWhisper from "./PortfolioWhisper";
-import { getLatestPortfolioUpdate } from "@/lib/portfolio-updates";
 import { useTheme } from "../hooks/useTheme";
-import { useEffect, useState } from "react";
 
 const PROJECTS = [
   {
@@ -81,57 +78,30 @@ function ProjectVisual({
   );
 }
 
-function useTorontoClock() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => {
-      setTime(
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/Toronto",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        }).format(new Date())
-      );
-    };
-
-    tick();
-    const id = setInterval(tick, 30_000);
-    return () => clearInterval(id);
-  }, []);
-
-  return time;
-}
-
 export default function HomeView() {
   const { dark } = useTheme();
-  const time = useTorontoClock();
-  const latestUpdate = getLatestPortfolioUpdate();
-
   return (
-    <div className={`home home--elegant${dark ? " home-dark" : ""}`}>
+    <div
+      className={`home home--elegant home--centered${dark ? " home-dark" : ""}`}
+    >
       <div className="home-layer home-layer--elegant">
         <SiteHeader active="work" variant="elegant" />
 
-        <section className="hero hero--mockup" id="home">
-          <div className="hero-copy">
-            {latestUpdate ? <PortfolioWhisper update={latestUpdate} /> : null}
-            <p className="hero-eyebrow">
-              <span aria-hidden="true">👋</span> HII, I&apos;M VRUNDA
-            </p>
-            <HeroTaglineTypewriter />
-            <p className="hero-status">
-              <time suppressHydrationWarning>{time || "—:—"}</time>
-              <span className="hero-status-open">
-                <span className="status-dot" aria-hidden="true" />
-                open to product experiences
-              </span>
-            </p>
-            <HeroScotiaRole />
-          </div>
+        <section className="hero hero--mockup hero--centered hero--stacked" id="home">
+          <div className="hero-stack">
+            <div className="hero-copy hero-copy--stacked">
+              <p className="hero-eyebrow">
+                <span aria-hidden="true">👋</span> Hi, I&apos;m Vrunda
+              </p>
+              <HeroTaglineTypewriter />
+            </div>
 
-          <HeroClicks />
+            <HeroClicks layout="row" />
+
+            <div className="hero-stack-meta">
+              <HeroScotiaRole />
+            </div>
+          </div>
         </section>
 
         <section className="work-cases" id="work" aria-label="Work">
