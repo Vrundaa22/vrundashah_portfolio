@@ -1345,6 +1345,18 @@ html[data-theme="dark"] .work-case-tag--outlook {
   border-color: rgba(125, 211, 232, 0.2);
 }
 
+.work-case-tag--scotia {
+  color: #9b2335;
+  background: rgba(196, 18, 48, 0.08);
+  border-color: rgba(196, 18, 48, 0.14);
+}
+
+html[data-theme="dark"] .work-case-tag--scotia {
+  color: #f58a98;
+  background: rgba(244, 67, 88, 0.14);
+  border-color: rgba(244, 67, 88, 0.22);
+}
+
 .work-case-desc {
   margin: 0;
   max-width: 34em;
@@ -1435,6 +1447,37 @@ html[data-theme="dark"] .work-case-visual--content-design {
   width: 100%;
   height: 100%;
   position: relative;
+}
+
+.work-case-row--soon {
+  cursor: default;
+}
+
+.work-case-row--soon:hover .work-case-visual,
+.work-case-row--soon:hover .work-case-media {
+  transform: none;
+}
+
+.work-case-row--soon:hover .work-case-cta {
+  color: #aaa;
+}
+
+html[data-theme="dark"] .work-case-row--soon:hover .work-case-cta {
+  color: #666;
+}
+
+.work-case-fill--scotia::after {
+  content: "Scotia Digital";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .work-case-fill--save-up::after {

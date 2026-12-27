@@ -9,14 +9,24 @@ import { useTheme } from "../hooks/useTheme";
 
 const PROJECTS = [
   {
-    id: "rbc-save-up",
-    title: "RBC Save Up",
-    tags: ["financial", "AI", "web app"],
-    variant: "save-up" as const,
+    id: "releaf",
+    title: "Releaf",
+    tags: ["Personal project", "health", "comfort"],
+    variant: "releaf" as const,
     description:
-      "AI-powered financial planning that goes beyond tracking—helping users understand spending, plan with intention, and turn everyday decisions into progress toward their goals.",
-    visualGradient: "linear-gradient(145deg, #1a3a6e 0%, #003168 100%)",
-    href: "/saveup",
+      "IBD-focused digital health experience that helps users identify symptom patterns and triggers by turning fragmented daily data into meaningful, actionable insights.",
+    image: "/projects/releaf-cover.png",
+    href: "/releaf",
+  },
+  {
+    id: "scotia-pin",
+    title: "Scotia Digital",
+    tags: ["internship", "fintech", "mobile & web"],
+    variant: "scotia" as const,
+    description:
+      "End-to-end debit card PIN management across mobile and web — setup, verification, resets, and error handling in a regulated environment.",
+    visualGradient: "linear-gradient(145deg, #c41230 0%, #8b0a1a 48%, #1a1a1a 100%)",
+    comingSoon: true,
   },
   {
     id: "content-design",
@@ -29,24 +39,14 @@ const PROJECTS = [
     href: "/content-design",
   },
   {
-    id: "releaf",
-    title: "Releaf",
-    tags: ["Personal project", "health", "comfort"],
-    variant: "releaf" as const,
+    id: "rbc-save-up",
+    title: "RBC Save Up",
+    tags: ["financial", "AI", "web app"],
+    variant: "save-up" as const,
     description:
-      "IBD-focused digital health experience that helps users identify symptom patterns and triggers by turning fragmented daily data into meaningful, actionable insights.",
-    image: "/projects/releaf-cover.png",
-    href: "/releaf",
-  },
-  {
-    id: "microsoft-outlook",
-    title: "Microsoft Outlook",
-    tags: ["prototype", "redesign", "accessible"],
-    variant: "outlook" as const,
-    description:
-      "A personal redesign concept — focused inbox, saved contacts, minimized compose, and Copilot when you need it. Interactive prototype on the case study page.",
-    visualGradient: "linear-gradient(145deg, #7dd3e8 0%, #2a9daf 42%, #1a5080 100%)",
-    href: "/outlook",
+      "AI-powered financial planning that goes beyond tracking—helping users understand spending, plan with intention, and turn everyday decisions into progress toward their goals.",
+    visualGradient: "linear-gradient(145deg, #1a3a6e 0%, #003168 100%)",
+    href: "/saveup",
   },
 ];
 
@@ -105,11 +105,13 @@ export default function HomeView() {
         </section>
 
         <section className="work-cases" id="work" aria-label="Work">
-          {PROJECTS.map((project, index) => (
-            <a
+          {PROJECTS.map((project, index) => {
+            const Row = project.comingSoon ? "div" : "a";
+            return (
+            <Row
               key={project.id}
-              href={project.href}
-              className="work-case-row"
+              {...(project.comingSoon ? {} : { href: project.href })}
+              className={`work-case-row${project.comingSoon ? " work-case-row--soon" : ""}`}
               style={{ animationDelay: `${0.12 + index * 0.08}s` }}
             >
               <div className="work-case-copy">
@@ -123,8 +125,14 @@ export default function HomeView() {
                 </ul>
                 <p className="work-case-desc">{project.description}</p>
                 <span className="work-case-cta">
-                  View case study
-                  <span aria-hidden="true">→</span>
+                  {project.comingSoon ? (
+                    "Coming soon"
+                  ) : (
+                    <>
+                      View case study
+                      <span aria-hidden="true">→</span>
+                    </>
+                  )}
                 </span>
               </div>
 
@@ -134,8 +142,9 @@ export default function HomeView() {
                   className={`work-case-media work-case-media--${project.variant}`}
                 />
               </div>
-            </a>
-          ))}
+            </Row>
+            );
+          })}
         </section>
 
         <SiteFooter />
